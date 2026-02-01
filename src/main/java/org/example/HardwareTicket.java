@@ -1,4 +1,5 @@
 package org.example;
+
 public class HardwareTicket extends Ticket {
     private final String deviceType;     // e.g., "Laptop", "Desktop", "Printer"
     private final boolean labCritical;    // true if affects a lab/classroom
@@ -13,9 +14,17 @@ public class HardwareTicket extends Ticket {
         this.affectedUsers = affectedUsers;
     }
 
-    public String getDeviceType() { return deviceType; }
-    public boolean isLabCritical() { return labCritical; }
-    public int getAffectedUsers() { return affectedUsers; }
+    public String getDeviceType() {
+        return deviceType;
+    }
+
+    public boolean isLabCritical() {
+        return labCritical;
+    }
+
+    public int getAffectedUsers() {
+        return affectedUsers;
+    }
 
     // -----------------------------------------
     // TODO #2 (Inheritance)
@@ -30,6 +39,12 @@ public class HardwareTicket extends Ticket {
     @Override
     public int urgencyScore() {
         // TODO #2
-        return -1;
+        int score = getPriority() * 10 + getDaysOpen() * 2;
+        if (labCritical) score += 20;
+        score += Math.min(affectedUsers,30);
+        if(deviceType!= null && deviceType.equalsIgnoreCase("Printer")){
+            score += 5;
+        }
+            return score;
     }
 }
