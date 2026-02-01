@@ -18,7 +18,9 @@ public class TicketBoard {
         return true;
     }
 
-    public int size() { return size; }
+    public int size() {
+        return size;
+    }
 
     public Ticket get(int index) {
         if (index < 0 || index >= size) throw new IndexOutOfBoundsException();
@@ -30,6 +32,7 @@ public class TicketBoard {
             System.out.println(tickets[i]);
         }
     }
+
     public void sortByUrgencyDesc() {
         if (size <= 1) return;
         Ticket[] temp = new Ticket[size];
@@ -85,6 +88,19 @@ public class TicketBoard {
     // ---------------------------------------------------------
     public Ticket findByIdBinarySearch(int id) {
         // TODO #5
+        int left = 0;
+        int right = size - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            int midID = tickets[mid].getId();
+            if (midID==id){
+                return tickets[mid];
+            } else if(id < midID) {
+                right = mid - 1;
+            } else {
+                left = mid +1;
+            }
+        }
         return null;
     }
 
