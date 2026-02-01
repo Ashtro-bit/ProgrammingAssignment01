@@ -35,7 +35,8 @@ public abstract class Ticket {
 
     public int estimateResolutionHours() {
         // TODO #1a
-        return -1;
+        int base = (6 - priority) * 2 + daysOpen;
+        return Math.max(1, base);
     }
 
     public int estimateResolutionHours(int complexityFactor) {
