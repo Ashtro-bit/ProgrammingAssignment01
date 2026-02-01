@@ -62,8 +62,13 @@ public abstract class Ticket {
     }
 
     public int estimateResolutionHours(int complexityFactor, int afterHoursPenalty) {
-        // TODO #1c
-        return -1;
+        // TODO #
+        int base = (6 - priority) * 2 + daysOpen;
+        if (complexityFactor < 1)
+            throw new IllegalArgumentException("complexityFactor must be >= 1");
+        if (afterHoursPenalty < 0)
+            throw new IllegalArgumentException ("afterHoursPenalty must be >= 0");
+        return Math.max(1, base * complexityFactor + afterHoursPenalty);
     }
 
     @Override
