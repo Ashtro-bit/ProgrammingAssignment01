@@ -1,4 +1,5 @@
 package org.example;
+
 public abstract class Ticket {
     private final int id;
     private final String requester;
@@ -14,12 +15,25 @@ public abstract class Ticket {
         this.daysOpen = daysOpen;
     }
 
-    public int getId() { return id; }
-    public String getRequester() { return requester; }
-    public int getPriority() { return priority; }
-    public int getDaysOpen() { return daysOpen; }
+    public int getId() {
+        return id;
+    }
 
-    /** Higher means more urgent */
+    public String getRequester() {
+        return requester;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public int getDaysOpen() {
+        return daysOpen;
+    }
+
+    /**
+     * Higher means more urgent
+     */
     public abstract int urgencyScore();
 
     // -------------------------------
@@ -41,7 +55,10 @@ public abstract class Ticket {
 
     public int estimateResolutionHours(int complexityFactor) {
         // TODO #1b
-        return -1;
+        if (complexityFactor < 1)
+            throw new IllegalArgumentException("complexityFactor must be >= 1");
+        int base = (6 - priority) * 2 + daysOpen;
+        return Math.max(1, base * complexityFactor);
     }
 
     public int estimateResolutionHours(int complexityFactor, int afterHoursPenalty) {
